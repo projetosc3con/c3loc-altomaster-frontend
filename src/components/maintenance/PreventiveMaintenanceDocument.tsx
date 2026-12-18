@@ -14,6 +14,7 @@ import {
 export interface PreventivePartPdfItem {
   part_id: string;
   internal_code: string;
+  part_number?: string;
   description: string;
   quantity_used: number;
   was_used: boolean;
@@ -399,8 +400,11 @@ const PreventiveMaintenanceDocument: React.FC<PreventiveMaintenanceDocumentProps
             <Text style={styles.groupBarText}>Grupo: Produtos/Peças a substituir</Text>
           </View>
           <View style={styles.row}>
-            <View style={[styles.subHeaderCell, { width: '74%' }]}>
+            <View style={[styles.subHeaderCell, { width: '54%' }]}>
               <Text style={styles.subHeaderText}>Código / Descrição</Text>
+            </View>
+            <View style={[styles.subHeaderCell, { width: '20%' }]}>
+              <Text style={styles.subHeaderText}>Part Number</Text>
             </View>
             <View style={[styles.subHeaderCell, { width: '11%' }]}>
               <Text style={[styles.subHeaderText, styles.centerText]}>Qtd.</Text>
@@ -414,10 +418,13 @@ const PreventiveMaintenanceDocument: React.FC<PreventiveMaintenanceDocumentProps
             const isLast = idx === partsRows.length - 1;
             return (
               <View key={idx} style={isLast ? styles.rowLast : styles.row}>
-                <View style={[styles.cell, { width: '74%' }]}>
+                <View style={[styles.cell, { width: '54%' }]}>
                   <Text style={styles.value}>
                     {p ? `${p.internal_code ? `${p.internal_code} - ` : ''}${p.description}` : ''}
                   </Text>
+                </View>
+                <View style={[styles.cell, { width: '20%' }]}>
+                  <Text style={styles.value}>{p?.part_number || ''}</Text>
                 </View>
                 <View style={[styles.cell, { width: '11%' }]}>
                   <Text style={[styles.value, styles.centerText]}>{p ? String(p.quantity_used) : ''}</Text>

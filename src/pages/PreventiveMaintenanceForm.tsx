@@ -17,6 +17,7 @@ import {
 interface PreventivePartRow {
   part_id: string;
   internal_code: string;
+  part_number: string;
   description: string;
   quantity_used: number;
   unit_value_at_use: number;
@@ -195,6 +196,7 @@ const PreventiveMaintenanceForm: React.FC = () => {
             return {
               part_id: sp.part_id,
               internal_code: sp.parts?.internal_code || stockItem?.internal_code || '',
+              part_number: sp.parts?.part_number || stockItem?.part_number || '',
               description: sp.parts?.description || stockItem?.description || 'Peça',
               quantity_used: Number(sp.quantity_used) || 1,
               unit_value_at_use: Number(sp.unit_value_at_use) || Number(sp.parts?.unit_value) || 0,
@@ -319,6 +321,7 @@ const PreventiveMaintenanceForm: React.FC = () => {
         {
           part_id: found.part.id,
           internal_code: found.part.internal_code || '',
+          part_number: found.part.part_number || '',
           description: found.part.description || '',
           quantity_used: qty,
           unit_value_at_use: Number(found.part.unit_value) || 0,
@@ -340,6 +343,7 @@ const PreventiveMaintenanceForm: React.FC = () => {
       toAdd.push({
         part_id: item.part.id,
         internal_code: item.part.internal_code || '',
+        part_number: item.part.part_number || '',
         description: item.part.description || '',
         quantity_used: item.defaultQty || 1,
         unit_value_at_use: Number(item.part.unit_value) || 0,
@@ -499,6 +503,7 @@ const PreventiveMaintenanceForm: React.FC = () => {
           parts={partsRows.map((p) => ({
             part_id: p.part_id,
             internal_code: p.internal_code,
+            part_number: p.part_number,
             description: p.description,
             quantity_used: p.quantity_used,
             was_used: p.was_used,
